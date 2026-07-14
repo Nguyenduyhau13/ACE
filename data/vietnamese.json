@@ -1,0 +1,182 @@
+[
+  {
+    "problem": "Một người bán trái cây có 50 quả táo. Người đó bán đi 20 quả táo và sau đó mua thêm 15 quả nữa. Hỏi hiện tại người đó có bao nhiêu quả táo?",
+    "solution": "Người bán bắt đầu với 50 quả.\nBán 20 quả: 50 - 20 = 30 quả.\nMua thêm 15 quả: 30 + 15 = 45 quả.\nVậy người đó có 45 quả.",
+    "dataset": "Vietnamese",
+    "difficulty": "Elementary"
+  },
+  {
+    "problem": "Tìm x biết 2x + 5 = 15.",
+    "solution": "2x = 15 - 5\n2x = 10\nx = 5",
+    "dataset": "Vietnamese",
+    "difficulty": "Middle"
+  },
+  {
+    "problem": "Một hình chữ nhật có chu vi là 40cm. Chiều dài hơn chiều rộng 4cm. Tính diện tích hình chữ nhật đó.",
+    "solution": "Nửa chu vi hình chữ nhật là: 40 / 2 = 20 (cm).\nChiều dài hình chữ nhật là: (20 + 4) / 2 = 12 (cm).\nChiều rộng hình chữ nhật là: 20 - 12 = 8 (cm).\nDiện tích hình chữ nhật là: 12 * 8 = 96 (cm^2).",
+    "dataset": "Vietnamese",
+    "difficulty": "Middle"
+  },
+  {
+    "problem": "Ba bạn An, Bình, Cúc chia nhau 120 viên bi. Biết số bi của An bằng 1/3 tổng số bi, số bi của Bình bằng 1/4 tổng số bi. Hỏi Cúc có bao nhiêu viên bi?",
+    "solution": "Số bi của An là: 120 * 1/3 = 40 (viên).\nSố bi của Bình là: 120 * 1/4 = 30 (viên).\nTổng số bi của An và Bình là: 40 + 30 = 70 (viên).\nSố bi của Cúc là: 120 - 70 = 50 (viên).",
+    "dataset": "Vietnamese",
+    "difficulty": "Elementary"
+  },
+  {
+    "problem": "Giải hệ phương trình sau:\n2x - y = 4\nx + y = 5",
+    "solution": "Cộng hai phương trình vế theo vế: (2x - y) + (x + y) = 4 + 5 => 3x = 9 => x = 3.\nThay x = 3 vào phương trình thứ hai: 3 + y = 5 => y = 2.\nVậy nghiệm của hệ phương trình là (x, y) = (3, 2).",
+    "dataset": "Vietnamese",
+    "difficulty": "High School"
+  },
+  {
+    "problem": "Cho tam giác ABC vuông tại A, có cạnh góc vuông AB = 3cm, AC = 4cm. Tính độ dài đường cao AH kẻ từ A xuống BC.",
+    "solution": "Tính cạnh huyền BC theo định lý Pytago: BC = sqrt(3^2 + 4^2) = 5 cm.\nDiện tích tam giác ABC: S = 1/2 * AB * AC = 1/2 * 3 * 4 = 6 cm^2.\nMặt khác S = 1/2 * BC * AH => AH = (2 * S) / BC = (2 * 6) / 5 = 2.4 cm.\nVậy AH = 2.4 cm.",
+    "dataset": "Vietnamese",
+    "difficulty": "Middle"
+  },
+  {
+    "problem": "Tính tổng các số tự nhiên chẵn từ 2 đến 100.",
+    "solution": "Số lượng các số chẵn từ 2 đến 100 là: (100 - 2) / 2 + 1 = 50 (số).\nTổng là: (2 + 100) * 50 / 2 = 102 * 25 = 2550.",
+    "dataset": "Vietnamese",
+    "difficulty": "Middle"
+  },
+  {
+    "problem": "Lớp 10A có 40 học sinh, trong đó có 25 em thích môn Toán, 15 em thích môn Lý, 10 em thích cả Toán và Lý. Hỏi có bao nhiêu em không thích cả hai môn này?",
+    "solution": "Số học sinh thích ít nhất 1 trong 2 môn (Toán hoặc Lý) là: 25 + 15 - 10 = 30 (em).\nSố học sinh không thích cả hai môn là: 40 - 30 = 10 (em).",
+    "dataset": "Vietnamese",
+    "difficulty": "Middle"
+  },
+  {
+    "problem": "Một ô tô đi từ A đến B với vận tốc 40km/h. Cùng lúc đó, một xe máy đi từ B về A với vận tốc 30km/h. Quãng đường AB dài 140km. Hỏi sau bao lâu hai xe gặp nhau?",
+    "solution": "Tổng vận tốc của 2 xe là: 40 + 30 = 70 (km/h).\nThời gian để hai xe gặp nhau là: 140 / 70 = 2 (giờ).",
+    "dataset": "Vietnamese",
+    "difficulty": "Elementary"
+  },
+  {
+    "problem": "Tìm số nguyên tố p sao cho p+2 và p+4 cũng là số nguyên tố.",
+    "solution": "Thử p = 3: p+2 = 5, p+4 = 7, đều là các số nguyên tố.\nVới p > 3, p không chia hết cho 3, nên p có dạng 3k+1 hoặc 3k+2.\n- Nếu p = 3k+1, thì p+2 = 3k+3 chia hết cho 3 (loại).\n- Nếu p = 3k+2, thì p+4 = 3k+6 chia hết cho 3 (loại).\nVậy chỉ có p = 3 là thỏa mãn.",
+    "dataset": "Vietnamese",
+    "difficulty": "High School"
+  },
+  {
+    "problem": "Giá vé xem phim là 50000 VNĐ. Nếu mua 4 vé sẽ được giảm giá 10% tổng hóa đơn. Bạn Nam mua 5 vé, vậy Nam phải trả bao nhiêu tiền?",
+    "solution": "Tổng tiền mua 4 vé (được giảm giá) là: 4 * 50000 * (1 - 0.1) = 180000 VNĐ.\nVé thứ 5 không tính trong combo (hoặc tùy cách hiểu, nhưng giả sử combo giảm 10% cho 4 vé đầu): 50000 VNĐ.\nTổng tiền: 180000 + 50000 = 230000 VNĐ.",
+    "dataset": "Vietnamese",
+    "difficulty": "Elementary"
+  },
+  {
+    "problem": "Một bể cá hình hộp chữ nhật có chiều dài 80cm, chiều rộng 50cm, chiều cao 40cm. Hỏi cần bao nhiêu lít nước để đổ đầy 75% thể tích bể?",
+    "solution": "Thể tích bể cá: V = 80 * 50 * 40 = 160000 cm^3.\nĐổi ra lít: 160000 cm^3 = 160 lít.\nLượng nước cần đổ để đầy 75% bể: 160 * 75% = 120 (lít).",
+    "dataset": "Vietnamese",
+    "difficulty": "Middle"
+  },
+  {
+    "problem": "Tìm tất cả các nghiệm thực của phương trình: x^2 - 5x + 6 = 0.",
+    "solution": "Ta có x^2 - 5x + 6 = 0 <=> (x - 2)(x - 3) = 0.\nNghiệm là x = 2 và x = 3.",
+    "dataset": "Vietnamese",
+    "difficulty": "High School"
+  },
+  {
+    "problem": "Có bao nhiêu cách xếp 5 người thành một hàng dọc?",
+    "solution": "Số cách xếp 5 người thành hàng dọc là số hoán vị của 5 người: 5! = 120 (cách).",
+    "dataset": "Vietnamese",
+    "difficulty": "High School"
+  },
+  {
+    "problem": "Hai vòi nước cùng chảy vào một bể không có nước. Nếu vòi 1 chảy một mình thì sau 4 giờ đầy bể. Nếu vòi 2 chảy một mình thì sau 6 giờ đầy bể. Hỏi nếu mở cả hai vòi cùng lúc thì sau bao lâu bể đầy?",
+    "solution": "Trong 1 giờ, vòi 1 chảy được 1/4 bể.\nTrong 1 giờ, vòi 2 chảy được 1/6 bể.\nTrong 1 giờ, cả hai vòi chảy được: 1/4 + 1/6 = 5/12 bể.\nThời gian để bể đầy khi mở cả hai vòi là: 1 / (5/12) = 12/5 giờ = 2 giờ 24 phút.",
+    "dataset": "Vietnamese",
+    "difficulty": "Middle"
+  },
+  {
+    "problem": "Tìm x, biết 7x + 15 = 19.",
+    "solution": "7x = 19 - 15\n7x = 4\nx = 0.5714285714285714",
+    "dataset": "Vietnamese",
+    "difficulty": "Middle"
+  },
+  {
+    "problem": "Tìm x, biết 4x + 5 = 16.",
+    "solution": "4x = 16 - 5\n4x = 11\nx = 2.75",
+    "dataset": "Vietnamese",
+    "difficulty": "Middle"
+  },
+  {
+    "problem": "Tìm x, biết 9x + 18 = 13.",
+    "solution": "9x = 13 - 18\n9x = -5\nx = -0.5555555555555556",
+    "dataset": "Vietnamese",
+    "difficulty": "Middle"
+  },
+  {
+    "problem": "Tìm x, biết 8x + 18 = 34.",
+    "solution": "8x = 34 - 18\n8x = 16\nx = 2.0",
+    "dataset": "Vietnamese",
+    "difficulty": "Middle"
+  },
+  {
+    "problem": "Tìm x, biết 9x + 12 = 43.",
+    "solution": "9x = 43 - 12\n9x = 31\nx = 3.4444444444444446",
+    "dataset": "Vietnamese",
+    "difficulty": "Middle"
+  },
+  {
+    "problem": "Tìm x, biết 6x + 18 = 49.",
+    "solution": "6x = 49 - 18\n6x = 31\nx = 5.166666666666667",
+    "dataset": "Vietnamese",
+    "difficulty": "Middle"
+  },
+  {
+    "problem": "Tìm x, biết 3x + 20 = 10.",
+    "solution": "3x = 10 - 20\n3x = -10\nx = -3.3333333333333335",
+    "dataset": "Vietnamese",
+    "difficulty": "Middle"
+  },
+  {
+    "problem": "Tìm x, biết 4x + 18 = 12.",
+    "solution": "4x = 12 - 18\n4x = -6\nx = -1.5",
+    "dataset": "Vietnamese",
+    "difficulty": "Middle"
+  },
+  {
+    "problem": "Tìm x, biết 2x + 16 = 10.",
+    "solution": "2x = 10 - 16\n2x = -6\nx = -3.0",
+    "dataset": "Vietnamese",
+    "difficulty": "Middle"
+  },
+  {
+    "problem": "Tìm x, biết 5x + 11 = 46.",
+    "solution": "5x = 46 - 11\n5x = 35\nx = 7.0",
+    "dataset": "Vietnamese",
+    "difficulty": "Middle"
+  },
+  {
+    "problem": "Tìm x, biết 6x + 14 = 25.",
+    "solution": "6x = 25 - 14\n6x = 11\nx = 1.8333333333333333",
+    "dataset": "Vietnamese",
+    "difficulty": "Middle"
+  },
+  {
+    "problem": "Tìm x, biết 5x + 13 = 29.",
+    "solution": "5x = 29 - 13\n5x = 16\nx = 3.2",
+    "dataset": "Vietnamese",
+    "difficulty": "Middle"
+  },
+  {
+    "problem": "Tìm x, biết 7x + 13 = 30.",
+    "solution": "7x = 30 - 13\n7x = 17\nx = 2.4285714285714284",
+    "dataset": "Vietnamese",
+    "difficulty": "Middle"
+  },
+  {
+    "problem": "Tìm x, biết 3x + 15 = 33.",
+    "solution": "3x = 33 - 15\n3x = 18\nx = 6.0",
+    "dataset": "Vietnamese",
+    "difficulty": "Middle"
+  },
+  {
+    "problem": "Tìm x, biết 7x + 6 = 28.",
+    "solution": "7x = 28 - 6\n7x = 22\nx = 3.142857142857143",
+    "dataset": "Vietnamese",
+    "difficulty": "Middle"
+  }
+]

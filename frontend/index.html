@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ACE-MATH | Hệ Thống Giải Toán AI</title>
+  <meta name="description"
+    content="Hệ thống giải toán AI thông minh với ba module: Generator, Reflector, và Curator. Sử dụng dữ liệu GSM8K, MATH, Olympiad." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+
+<body>
+  <!-- ── Animated Background ───────────────────────────────────── -->
+  <div class="bg-canvas">
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+    <canvas id="math-canvas"></canvas>
+  </div>
+
+  <!-- ── App Shell ──────────────────────────────────────────────── -->
+  <div class="app-shell">
+
+    <!-- ── Sidebar ──────────────────────────────────────────────── -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <div class="logo-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <path d="M10 13l-2 2 2 2"/>
+              <path d="M14 17l2-2-2-2"/>
+            </svg>
+          </div>
+          <div class="logo-text">
+            <span class="logo-title">ACE-MATH</span>
+          </div>
+        </div>
+        <button class="sidebar-toggle" id="sidebarToggle" title="Thu gọn sidebar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Sidebar Body (Scrollable) -->
+      <div class="sidebar-body">
+        <!-- Dataset Selector -->
+        <div class="sidebar-section">
+          <div class="section-label">Dữ Liệu</div>
+        <div class="dataset-tabs">
+          <button class="ds-tab active" data-ds="all" id="tab-all">Tất cả</button>
+          <button class="ds-tab" data-ds="gsm8k" id="tab-gsm8k">GSM8K</button>
+          <button class="ds-tab" data-ds="math" id="tab-math">MATH</button>
+          <button class="ds-tab" data-ds="olympiad" id="tab-olympiad">Olympiad</button>
+          <button class="ds-tab" data-ds="vietnamese" id="tab-vietnamese">Tiếng Việt</button>
+        </div>
+        <div class="dataset-stats" id="datasetStats">
+          <div class="stat-chip"><span class="stat-num" id="stat-gsm8k">6</span><span>GSM8K</span></div>
+          <div class="stat-chip"><span class="stat-num" id="stat-math">3</span><span>MATH</span></div>
+          <div class="stat-chip"><span class="stat-num" id="stat-olympiad">4</span><span>Olympiad</span></div>
+          <div class="stat-chip"><span class="stat-num" id="stat-vietnamese">5</span><span>VN</span></div>
+        </div>
+      </div>
+
+      <!-- Sample Problems -->
+      <div class="sidebar-section">
+        <div class="section-label">📝 Bài Toán Mẫu</div>
+        <div class="sample-list" id="sampleList">
+          <div class="loading-samples">
+            <div class="spinner-sm"></div> Đang tải...
+          </div>
+        </div>
+        <button class="btn-refresh" id="btnRefresh">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="23 4 23 10 17 10" />
+            <polyline points="1 20 1 14 7 14" />
+            <path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15" />
+          </svg>
+          Tải bài mới
+        </button>
+      </div>
+
+      <!-- Playbook -->
+      <div class="sidebar-section">
+        <div class="section-label">Playbook</div>
+        <div class="playbook-mini" id="playbookMini">
+          <div class="pb-stat">
+            <span class="pb-num" id="pb-total">0</span>
+            <span class="pb-label">Bài đã học</span>
+          </div>
+          <div class="pb-stat">
+            <span class="pb-num" id="pb-approved">0</span>
+            <span class="pb-label">Đã duyệt</span>
+          </div>
+          <div class="pb-stat">
+            <span class="pb-num" id="pb-rules">0</span>
+            <span class="pb-label">Luật tư duy</span>
+          </div>
+        </div>
+          <button class="btn-outline" id="btnViewPlaybook">Xem Playbook →</button>
+        </div>
+      </div>
+
+      <!-- System Info -->
+      <div class="sidebar-footer">
+        <div class="system-badge" id="systemBadge">
+
+        </div>
+      </div>
+    </aside>
+
+    <!-- ── Main Content ────────────────────────────────────────── -->
+    <main class="main-content">
+
+      <!-- Header -->
+      <header class="chat-header">
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+        <div class="header-info">
+          <h1 class="header-title">Gia sư Giải toán</h1>
+        </div>
+        <div class="header-actions">
+          <button class="btn-icon" id="btnClearChat" title="Xóa lịch sử">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="3 6 5 6 21 6" />
+              <path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a1 1 0 011-1h4a1 1 0 011 1v2" />
+            </svg>
+          </button>
+          <button class="btn-icon" id="btnPipeline" title="Xem tiến trình Pipeline">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+              <path
+                d="M19.07 4.93l-1.41 1.41M5.34 18.66l-1.41 1.41M22 12h-2M4 12H2M19.07 19.07l-1.41-1.41M5.34 5.34L3.93 3.93" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Chat Area -->
+      <div class="chat-area" id="chatArea">
+        <!-- Welcome Screen -->
+        <div class="welcome-screen" id="welcomeScreen">
+          <div class="welcome-hero">
+            <div class="hero-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                <line x1="3" y1="9" x2="21" y2="9"/>
+                <line x1="9" y1="21" x2="9" y2="9"/>
+              </svg>
+            </div>
+            <h2 class="hero-title">ACE-MATH</h2>
+            <p class="hero-desc">Nhập một bài toán vào bên dưới để xem cách hệ thống đa tác tử AI phân tích, suy luận và
+              tự học</p>
+          </div>
+
+          <div class="pipeline-visual">
+            <div class="pipe-node active" id="pipeGEN">
+              <div class="pipe-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              </div>
+              <div class="pipe-label">GENERATOR</div>
+              <div class="pipe-desc">Phân tích & Giải<br>(Qwen2.5-7B)</div>
+            </div>
+            <div class="pipe-arrow">→</div>
+            <div class="pipe-node" id="pipeREF">
+              <div class="pipe-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
+              </div>
+              <div class="pipe-label">REFLECTOR</div>
+              <div class="pipe-desc">Kiểm chứng & Rút luật<br>(Gemini Flash)</div>
+            </div>
+            <div class="pipe-arrow">→</div>
+            <div class="pipe-node" id="pipeCUR">
+              <div class="pipe-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+              </div>
+              <div class="pipe-label">CURATOR</div>
+              <div class="pipe-desc">Chấm điểm & Lưu trữ<br>(Qwen2.5-7B)</div>
+            </div>
+          </div>
+
+          <div class="quick-examples">
+            <div class="examples-title">💡 Thử ngay với bài toán mẫu:</div>
+            <div class="example-chips" id="exampleChips">
+              <button class="example-chip"
+                data-problem="Natalia sold clips to 48 of her friends in April, and then she sold half as many clips in May. How many clips did Natalia sell altogether in April and May?"
+                data-gt="72" data-dataset="GSM8K">
+                <span class="chip-tag">GSM8K</span>
+                Natalia bán kẹp tóc cho 48 bạn...
+              </button>
+              <button class="example-chip" data-problem="What is the minimum value of f(x) = x² + 4/x for x > 0?"
+                data-gt="3∛4" data-dataset="MATH">
+                <span class="chip-tag">MATH L5</span>
+                Tìm giá trị nhỏ nhất của f(x)...
+              </button>
+              <button class="example-chip"
+                data-problem="Let x and y be real numbers satisfying x + y = 3 and xy = 1. Find x³ + y³." data-gt="18"
+                data-dataset="Olympiad">
+                <span class="chip-tag">AIME</span>
+                Tìm x³ + y³ với x+y=3, xy=1...
+              </button>
+              <button class="example-chip"
+                data-problem="In right triangle ABC with the right angle at C, sin A = 2/3. Find cos B." data-gt="2/3"
+                data-dataset="MATH">
+                <span class="chip-tag">Geometry</span>
+                Tam giác vuông ABC, sin A = 2/3...
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chat Messages -->
+        <div class="messages-container" id="messagesContainer" style="display:none;"></div>
+      </div>
+
+      <!-- Input Area -->
+      <div class="input-area">
+        <div class="input-options">
+          <div class="ground-truth-row">
+            <label for="groundTruth" class="gt-label">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+              </svg>
+              <span class="gt-label">Ground Truth (GT):</span>
+            </label>
+            <input type="text" id="groundTruth" class="gt-input" placeholder="Nhập đáp án đúng (tùy chọn)...">
+          </div>
+        </div>
+        <div class="input-box">
+          <textarea id="problemInput" class="problem-input" placeholder="Đặt câu hỏi ..."></textarea>
+          <div class="input-controls">
+            <div class="input-left">
+              <button class="btn-icon-sm" id="btnRandom" title="Bài ngẫu nhiên">🎲</button>
+              <span class="char-count" id="charCount">0 ký tự</span>
+            </div>
+            <button class="btn-send" id="btnSend" disabled>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="22" y1="2" x2="11" y2="13" />
+                <polygon points="22 2 15 22 11 13 2 9 22 2" />
+              </svg>
+              Giải
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ── Pipeline Modal ─────────────────────────────────────────── -->
+  <div class="modal-overlay" id="pipelineModal" style="display:none;">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3>🔄 Nhật ký thực thi Pipeline</h3>
+        <button class="modal-close" id="closePipelineModal">×</button>
+      </div>
+      <div class="modal-body" id="pipelineModalBody">
+        <div class="empty-state">Chưa có pipeline nào được thực thi</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Playbook Modal ──────────────────────────────────────────── -->
+  <div class="modal-overlay" id="playbookModal" style="display:none;">
+    <div class="modal-panel modal-lg">
+      <div class="modal-header">
+        <h3> Playbook </h3>
+        <button class="modal-close" id="closePlaybookModal">×</button>
+      </div>
+      <div class="modal-body" id="playbookModalBody">
+        <div class="loading-state">
+          <div class="spinner"></div>
+          <p>Đang tải Playbook...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>

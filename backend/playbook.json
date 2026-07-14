@@ -1,0 +1,1020 @@
+{
+  "entries": [
+    {
+      "id": "PB_20260525_215616_0001",
+      "timestamp": "2026-05-25T21:56:16.015135",
+      "problem": "Weng earns $12 an hour for babysitting. Yesterday, she just did 50 minutes of babysitting. How much did she earn?",
+      "problem_type": "arithmetic",
+      "dataset": "custom",
+      "difficulty": "unknown",
+      "solution_summary": "Để giải bài toán này, chúng ta cần tính số tiền Weng kiếm được từ 50 phút làm việc. Đầu tiên, vì tỷ lệ lương là $12/giờ, chúng ta cần chuyển đổi 50 phút thành giờ. 50 phút bằng 50/60 giờ, rút gọn được 5/6 giờ. Sau đó, ta nhân tỷ lệ lương với thời gian làm việc: 12 × (5/6) = 60/6 = 10. Vậy Weng kiếm được $10. Kết quả này hợp lý vì 50 phút là khoảng 5/6 của 1 giờ, nên tiền kiếm được cũng khoảng 5/6 của $12.",
+      "final_answer": "10",
+      "quality_score": 4.92,
+      "grade": "A+ ⭐⭐⭐⭐⭐",
+      "key_insight": "To solve rate problems, always convert the time unit to match the rate unit (e.g., minutes to hours) before multiplying.",
+      "approved": true,
+      "iterations_needed": 1,
+      "ci_pass_rate": 1.0,
+      "cj_pass_rate": 1.0,
+      "rules_extracted": [
+        {
+          "rule_id": "R_unit_consistency_1",
+          "category": "unit_conversion",
+          "rule": "Khi tính toán các đại lượng liên quan đến tỷ lệ (ví dụ: tiền/giờ), cần đảm bảo tất cả các đơn vị thời gian được chuyển đổi về cùng một đơn vị trước khi thực hiện phép tính.",
+          "priority": "high"
+        }
+      ],
+      "scorer_mode": "qwen",
+      "full_gen_result": {
+        "status": "success",
+        "mode": "qwen_kaggle_custom",
+        "iteration": 1,
+        "problem_type": "arithmetic",
+        "trajectory": {
+          "problem": "Weng earns $12 an hour for babysitting. Yesterday, she just did 50 minutes of babysitting. How much did she earn?",
+          "deconstruction": {
+            "goal": "Tính tổng số tiền Weng kiếm được từ việc trông trẻ trong 50 phút",
+            "givens": "Tỷ lệ lương: $12/giờ, Thời gian làm việc: 50 phút",
+            "strategy": "Cần chuyển đổi thời gian từ phút sang giờ để tính toán với tỷ lệ lương theo giờ, sau đó nhân tỷ lệ lương với thời gian làm việc"
+          },
+          "reasoning_steps": [
+            {
+              "step": 1,
+              "phase": "Chuyển đổi thời gian từ phút sang giờ",
+              "thought": "Vì tỷ lệ lương được tính theo giờ ($12/giờ), tôi cần chuyển 50 phút thành đơn vị giờ để có thể nhân với tỷ lệ lương. 1 giờ = 60 phút, nên 50 phút = 50/60 giờ",
+              "action": "50 phút = 50/60 giờ = 5/6 giờ",
+              "observation": "Bây giờ tôi có thời gian làm việc dưới dạng giờ: 5/6 giờ"
+            },
+            {
+              "step": 2,
+              "phase": "Tính tổng số tiền kiếm được",
+              "thought": "Công thức tính tiền là: Tiền = Tỷ lệ lương × Thời gian làm việc. Tôi sẽ nhân $12 với 5/6 giờ",
+              "action": "Tiền = 12 × (5/6) = (12 × 5) / 6 = 60 / 6 = 10",
+              "observation": "Kết quả là $10, đây là số tiền Weng kiếm được"
+            },
+            {
+              "step": 3,
+              "phase": "Kiểm tra lại kết quả",
+              "thought": "Tôi cần kiểm tra xem kết quả có hợp lý không. 50 phút là 5/6 của 1 giờ, nên tiền kiếm được phải là 5/6 của $12. 12 × 5/6 = 10, đúng với kết quả đã tính",
+              "action": "Kiểm tra: 10/12 = 5/6, tức là 50 phút là 5/6 của 60 phút ✓",
+              "observation": "Kết quả được xác nhận chính xác"
+            }
+          ],
+          "ground_truth": "10"
+        },
+        "solution": "Để giải bài toán này, chúng ta cần tính số tiền Weng kiếm được từ 50 phút làm việc. Đầu tiên, vì tỷ lệ lương là $12/giờ, chúng ta cần chuyển đổi 50 phút thành giờ. 50 phút bằng 50/60 giờ, rút gọn được 5/6 giờ. Sau đó, ta nhân tỷ lệ lương với thời gian làm việc: 12 × (5/6) = 60/6 = 10. Vậy Weng kiếm được $10. Kết quả này hợp lý vì 50 phút là khoảng 5/6 của 1 giờ, nên tiền kiếm được cũng khoảng 5/6 của $12.",
+        "final_answer": "10",
+        "reasoning_chain": "**[Step 1] Chuyển đổi thời gian từ phút sang giờ**\n💭 Thought: Vì tỷ lệ lương được tính theo giờ ($12/giờ), tôi cần chuyển 50 phút thành đơn vị giờ để có thể nhân với tỷ lệ lương. 1 giờ = 60 phút, nên 50 phút = 50/60 giờ\n⚡ Action: 50 phút = 50/60 giờ = 5/6 giờ\n👁️ Observation: Bây giờ tôi có thời gian làm việc dưới dạng giờ: 5/6 giờ\n\n**[Step 2] Tính tổng số tiền kiếm được**\n💭 Thought: Công thức tính tiền là: Tiền = Tỷ lệ lương × Thời gian làm việc. Tôi sẽ nhân $12 với 5/6 giờ\n⚡ Action: Tiền = 12 × (5/6) = (12 × 5) / 6 = 60 / 6 = 10\n👁️ Observation: Kết quả là $10, đây là số tiền Weng kiếm được\n\n**[Step 3] Kiểm tra lại kết quả**\n💭 Thought: Tôi cần kiểm tra xem kết quả có hợp lý không. 50 phút là 5/6 của 1 giờ, nên tiền kiếm được phải là 5/6 của $12. 12 × 5/6 = 10, đúng với kết quả đã tính\n⚡ Action: Kiểm tra: 10/12 = 5/6, tức là 50 phút là 5/6 của 60 phút ✓\n👁️ Observation: Kết quả được xác nhận chính xác",
+        "used_rules": []
+      },
+      "full_reflect_result": {
+        "status": "reflected",
+        "mode": "gemini",
+        "iteration": 1,
+        "ci_results": {
+          "checks": {
+            "Logical_1": {
+              "name": "Mọi ràng buộc và giả thiết của bài toán đều được thỏa mãn",
+              "passed": true,
+              "note": "Kết quả cuối cùng là $10, một giá trị tiền tệ dương và hợp lý trong ngữ cảnh bài toán về thu nhập."
+            },
+            "Logical_2": {
+              "name": "Các phép toán và suy luận logic đều hợp lệ",
+              "passed": true,
+              "note": "Cách tiếp cận toán học tổng thể là chính xác: chuyển đổi đơn vị thời gian và sau đó nhân với tỷ lệ lương."
+            }
+          },
+          "all_passed": true,
+          "pass_rate": 1.0
+        },
+        "cj_results": {
+          "checks": {
+            "Step_1": {
+              "name": "Các bước tính toán trung gian và logic chính xác",
+              "passed": true,
+              "note": ""
+            },
+            "Step_2": {
+              "name": "Định lý, công thức hoặc nguyên lý đếm được áp dụng đúng",
+              "passed": true,
+              "note": ""
+            },
+            "Step_3": {
+              "name": "Không có mâu thuẫn với đề bài hoặc điều kiện ban đầu",
+              "passed": true,
+              "note": ""
+            },
+            "Step_4": {
+              "name": "Bước thử lại (verification) xác nhận kết quả cuối cùng là đúng",
+              "passed": true,
+              "note": ""
+            }
+          },
+          "all_passed": true,
+          "pass_rate": 1.0
+        },
+        "matrix_check": {
+          "all_valid": true,
+          "matrix_status": "Non-degenerate ✅",
+          "region_checks": {
+            "solution_region": {
+              "valid": true,
+              "description": "Giải pháp rất mạch lạc và logic. Các bước được trình bày rõ ràng, dễ hiểu và tuân thủ đúng các nguyên tắc toán học. Không có lỗi trong lập luận hay tính toán."
+            }
+          }
+        },
+        "lesson_data": {
+          "lessons_learned": [
+            {
+              "lesson": "Quan trọng phải đảm bảo các đơn vị đo lường nhất quán (ví dụ: giờ và phút) khi thực hiện các phép tính liên quan đến tỷ lệ."
+            },
+            {
+              "lesson": "Việc thực hiện kiểm tra tính hợp lý (sanity check) cho kết quả cuối cùng có thể giúp xác nhận tính đúng đắn của giải pháp."
+            }
+          ],
+          "extracted_rules": [
+            {
+              "rule_id": "R_unit_consistency_1",
+              "category": "unit_conversion",
+              "rule": "Khi tính toán các đại lượng liên quan đến tỷ lệ (ví dụ: tiền/giờ), cần đảm bảo tất cả các đơn vị thời gian được chuyển đổi về cùng một đơn vị trước khi thực hiện phép tính.",
+              "priority": "high"
+            }
+          ],
+          "quality_score": 5.0,
+          "needs_revision": false,
+          "revision_reason": "",
+          "iteration": 1
+        },
+        "feedback_metadata": {
+          "iteration": 1,
+          "ci_pass_rate": "100%",
+          "cj_pass_rate": "100%",
+          "quality_score": 5.0,
+          "revision_needed": false,
+          "revision_reason": "",
+          "mode": "gemini"
+        },
+        "quality_score": 5.0,
+        "should_continue": false
+      },
+      "full_scoring": {
+        "final_score": 4.92,
+        "approved": true,
+        "grade": "A+ ⭐⭐⭐⭐⭐",
+        "key_insight": "To solve rate problems, always convert the time unit to match the rate unit (e.g., minutes to hours) before multiplying.",
+        "mode": "qwen",
+        "breakdown": {
+          "s_accuracy": 5.0,
+          "s_optimality": 5.0,
+          "s_generality": 4.6
+        }
+      }
+    },
+    {
+      "id": "PB_20260525_222540_0002",
+      "timestamp": "2026-05-25T22:25:40.972572",
+      "problem": "Natalia sold clips to 48 of her friends in April, and then she sold half as many clips in May. How many clips did Natalia sell altogether in April and May?",
+      "problem_type": "arithmetic",
+      "dataset": "custom",
+      "difficulty": "unknown",
+      "solution_summary": "To solve the problem step by step, let's break it down into clear mathematical actions and observations.\n\n1. **Determine the number of clips sold in May:**\n   - Natalia sold clips to 48 friends in April.\n   - In May, she sold half as many clips as in April.\n   - Therefore, the number of clips sold in May is \\( \\frac{48}{2} = 24 \\).\n\n2. **Calculate the total number of clips sold in April and May:**\n   - Natalia sold 48 clips in April.\n   - Natalia sold 24 clips in May.\n   - Therefore, the total n",
+      "final_answer": "",
+      "quality_score": 4.6,
+      "grade": "A+ ⭐⭐⭐⭐⭐",
+      "key_insight": "",
+      "approved": true,
+      "iterations_needed": 1,
+      "ci_pass_rate": 1.0,
+      "cj_pass_rate": 1.0,
+      "rules_extracted": [],
+      "scorer_mode": "heuristic",
+      "full_gen_result": {
+        "status": "success",
+        "mode": "qwen_kaggle_custom",
+        "iteration": 1,
+        "problem_type": "arithmetic",
+        "trajectory": {
+          "problem": "Natalia sold clips to 48 of her friends in April, and then she sold half as many clips in May. How many clips did Natalia sell altogether in April and May?",
+          "deconstruction": {
+            "goal": "",
+            "givens": "",
+            "strategy": ""
+          },
+          "reasoning_steps": [],
+          "ground_truth": "72"
+        },
+        "solution": "To solve the problem step by step, let's break it down into clear mathematical actions and observations.\n\n1. **Determine the number of clips sold in May:**\n   - Natalia sold clips to 48 friends in April.\n   - In May, she sold half as many clips as in April.\n   - Therefore, the number of clips sold in May is \\( \\frac{48}{2} = 24 \\).\n\n2. **Calculate the total number of clips sold in April and May:**\n   - Natalia sold 48 clips in April.\n   - Natalia sold 24 clips in May.\n   - Therefore, the total number of clips sold is \\( 48 + 24 = 72 \\).\n\nThe final answer is \\(\\boxed{72}\\).",
+        "final_answer": "",
+        "reasoning_chain": "To solve the problem step by step, let's break it down into clear mathematical actions and observations.\n\n1. **Determine the number of clips sold in May:**\n   - Natalia sold clips to 48 friends in April.\n   - In May, she sold half as many clips as in April.\n   - Therefore, the number of clips sold in May is \\( \\frac{48}{2} = 24 \\).\n\n2. **Calculate the total number of clips sold in April and May:**\n   - Natalia sold 48 clips in April.\n   - Natalia sold 24 clips in May.\n   - Therefore, the total number of clips sold is \\( 48 + 24 = 72 \\).\n\nThe final answer is \\(\\boxed{72}\\).",
+        "used_rules": []
+      },
+      "full_reflect_result": {
+        "status": "reflected",
+        "mode": "rule_based",
+        "iteration": 1,
+        "ci_results": {
+          "checks": {
+            "Logical_1": {
+              "name": "Mọi ràng buộc và giả thiết của bài toán đều được thỏa mãn",
+              "passed": true,
+              "note": "Hệ thống bỏ qua do lỗi kết nối AI đánh giá"
+            },
+            "Logical_2": {
+              "name": "Các phép toán và suy luận logic đều hợp lệ",
+              "passed": true,
+              "note": "Hệ thống bỏ qua do lỗi kết nối AI đánh giá"
+            }
+          },
+          "all_passed": true,
+          "pass_rate": 1.0
+        },
+        "cj_results": {
+          "checks": {
+            "Step_1": {
+              "name": "Các bước tính toán trung gian và logic chính xác",
+              "passed": true,
+              "note": "Hệ thống bỏ qua do lỗi kết nối AI đánh giá"
+            },
+            "Step_2": {
+              "name": "Định lý, công thức hoặc nguyên lý đếm được áp dụng đúng",
+              "passed": true,
+              "note": "Hệ thống bỏ qua do lỗi kết nối AI đánh giá"
+            },
+            "Step_3": {
+              "name": "Không có mâu thuẫn với đề bài hoặc điều kiện ban đầu",
+              "passed": true,
+              "note": "Hệ thống bỏ qua do lỗi kết nối AI đánh giá"
+            },
+            "Step_4": {
+              "name": "Bước thử lại (verification) xác nhận kết quả cuối cùng là đúng",
+              "passed": true,
+              "note": "✅ Khớp với đáp án (GT): 72"
+            }
+          },
+          "all_passed": true,
+          "pass_rate": 1.0
+        },
+        "matrix_check": {
+          "all_valid": true,
+          "matrix_status": "Non-degenerate ✅",
+          "region_checks": {
+            "solution_region": {
+              "valid": true,
+              "description": "Solution region is well-defined and consistent"
+            }
+          }
+        },
+        "lesson_data": {
+          "lessons_learned": [
+            {
+              "lesson": "Lời giải tuân thủ đúng phương pháp giải arithmetic với chuỗi suy luận logic và hợp lệ"
+            }
+          ],
+          "extracted_rules": [],
+          "quality_score": 5.0,
+          "needs_revision": false,
+          "revision_reason": "",
+          "iteration": 1
+        },
+        "feedback_metadata": {
+          "iteration": 1,
+          "ci_pass_rate": "100%",
+          "cj_pass_rate": "100%",
+          "quality_score": 5.0,
+          "revision_needed": false,
+          "revision_reason": "",
+          "mode": "rule_based"
+        },
+        "quality_score": 5.0,
+        "should_continue": false
+      },
+      "full_scoring": {
+        "final_score": 4.6,
+        "approved": true,
+        "grade": "A+ ⭐⭐⭐⭐⭐",
+        "key_insight": "",
+        "mode": "heuristic",
+        "breakdown": {
+          "s_accuracy": 5.0,
+          "s_optimality": 5.0,
+          "s_generality": 3.0,
+          "score": 4.6
+        }
+      }
+    },
+    {
+      "id": "PB_20260525_223138_0003",
+      "timestamp": "2026-05-25T22:31:38.242831",
+      "problem": "Natalia sold clips to 48 of her friends in April, and then she sold half as many clips in May. How many clips did Natalia sell altogether in April and May?",
+      "problem_type": "arithmetic",
+      "dataset": "custom",
+      "difficulty": "unknown",
+      "solution_summary": "To determine the total number of clips Natalia sold in April and May, we need to follow these steps:\n\n1. Identify the number of clips sold in April.\n2. Calculate the number of clips sold in May.\n3. Add the number of clips sold in April and May to get the total.\n\nLet's start with the number of clips sold in April. According to the problem, Natalia sold clips to 48 friends in April. So, the number of clips sold in April is:\n\\[ 48 \\]\n\nNext, we need to calculate the number of clips sold in May. The ",
+      "final_answer": "",
+      "quality_score": 4.8,
+      "grade": "A+ ⭐⭐⭐⭐⭐",
+      "key_insight": "",
+      "approved": true,
+      "iterations_needed": 1,
+      "ci_pass_rate": 1.0,
+      "cj_pass_rate": 1.0,
+      "rules_extracted": [
+        {
+          "rule_id": "R_arith_1",
+          "category": "arithmetic",
+          "rule": "Khi bài toán yêu cầu tính tổng của nhiều đại lượng, hãy đảm bảo rằng tất cả các đại lượng cần thiết đã được xác định hoặc tính toán chính xác trước khi thực hiện phép cộng.",
+          "priority": "high"
+        }
+      ],
+      "scorer_mode": "heuristic",
+      "full_gen_result": {
+        "status": "success",
+        "mode": "qwen_kaggle_custom",
+        "iteration": 1,
+        "problem_type": "arithmetic",
+        "trajectory": {
+          "problem": "Natalia sold clips to 48 of her friends in April, and then she sold half as many clips in May. How many clips did Natalia sell altogether in April and May?",
+          "deconstruction": {
+            "goal": "",
+            "givens": "",
+            "strategy": ""
+          },
+          "reasoning_steps": [],
+          "ground_truth": "72"
+        },
+        "solution": "To determine the total number of clips Natalia sold in April and May, we need to follow these steps:\n\n1. Identify the number of clips sold in April.\n2. Calculate the number of clips sold in May.\n3. Add the number of clips sold in April and May to get the total.\n\nLet's start with the number of clips sold in April. According to the problem, Natalia sold clips to 48 friends in April. So, the number of clips sold in April is:\n\\[ 48 \\]\n\nNext, we need to calculate the number of clips sold in May. The problem states that she sold half as many clips in May as she did in April. Therefore, the number of clips sold in May is:\n\\[ \\frac{48}{2} = 24 \\]\n\nNow, we add the number of clips sold in April and May to find the total number of clips sold:\n\\[ 48 + 24 = 72 \\]\n\nSo, the total number of clips Natalia sold in April and May is:\n\\[ \\boxed{72} \\]\n\nHere is the JSON representation of the solution:\n\n{\n  \"problem_type\": \"arithmetic\",\n  \"deconstruction\": {\n    \"goal\": \" what exactly do we need to find or prove?\",\n    \"givens\": \" what information is given? List all constraints and conditions.\",\n    \"strategy\": \" what mathematical approach will you use, and why does it fit this problem?\"\n  },\n  \"reasoning_steps\": [\n    {\n      \"step\": 1,\n      \"phase\": \"Setting up the problem\",\n      \"thought\": \"We need to find the total number of clips sold in April and May.\",\n      \"action\": \"Identify the number of clips sold in April: 48\",\n      \"observation\": \"Natalia sold 48 clips in April.\"\n    },\n    {\n      \"step\": 2,\n      \"phase\": \"Calculating the number of clips sold in May\",\n      \"thought\": \" She sold half as many clips in May as in April.\",\n      \"action\": \"Calculate the number of clips sold in May: \\( \\frac{48}{2} = 24 \\)\",\n      \"observation\": \"Natalia sold 24 clips in May.\"\n    },\n    {\n      \"step\": 3,\n      \"phase\": \"Adding the clips sold in April and May\",\n      \"thought\": \" Add the number of clips sold in April and May to get the total.\",\n      \"action\": \"Add \\( 48 + 24 = 72 \\)\",\n      \"observation\": \"The total number of clips sold is 72.\"\n    }\n  ],\n  \"solution\": \"Natalia sold 72 clips in April and May.\",\n  \"final_answer\": \"72\"\n}",
+        "final_answer": "",
+        "reasoning_chain": "To determine the total number of clips Natalia sold in April and May, we need to follow these steps:\n\n1. Identify the number of clips sold in April.\n2. Calculate the number of clips sold in May.\n3. Add the number of clips sold in April and May to get the total.\n\nLet's start with the number of clips sold in April. According to the problem, Natalia sold clips to 48 friends in April. So, the number of clips sold in April is:\n\\[ 48 \\]\n\nNext, we need to calculate the number of clips sold in May. The problem states that she sold half as many clips in May as she did in April. Therefore, the number of clips sold in May is:\n\\[ \\frac{48}{2} = 24 \\]\n\nNow, we add the number of clips sold in April and May to find the total number of clips sold:\n\\[ 48 + 24 = 72 \\]\n\nSo, the total number of clips Natalia sold in April and May is:\n\\[ \\boxed{72} \\]\n\nHere is the JSON representation of the solution:\n\n{\n  \"problem_type\": \"arithmetic\",\n  \"deconstruction\": {\n    \"goal\": \" what exactly do we need to find or prove?\",\n    \"givens\": \" what information is given? List all constraints and conditions.\",\n    \"strategy\": \" what mathematical approach will you use, and why does it fit this problem?\"\n  },\n  \"reasoning_steps\": [\n    {\n      \"step\": 1,\n      \"phase\": \"Setting up the problem\",\n      \"thought\": \"We need to find the total number of clips sold in April and May.\",\n      \"action\": \"Identify the number of clips sold in April: 48\",\n      \"observation\": \"Natalia sold 48 clips in April.\"\n    },\n    {\n      \"step\": 2,\n      \"phase\": \"Calculating the number of clips sold in May\",\n      \"thought\": \" She sold half as many clips in May as in April.\",\n      \"action\": \"Calculate the number of clips sold in May: \\( \\frac{48}{2} = 24 \\)\",\n      \"observation\": \"Natalia sold 24 clips in May.\"\n    },\n    {\n      \"step\": 3,\n      \"phase\": \"Adding the clips sold in April and May\",\n      \"thought\": \" Add the number of clips sold in April and May to get the total.\",\n      \"action\": \"Add \\( 48 + 24 = 72 \\)\",\n      \"observation\": \"The total number of clips sold is 72.\"\n    }\n  ],\n  \"solution\": \"Natalia sold 72 clips in April and May.\",\n  \"final_answer\": \"72\"\n}",
+        "used_rules": []
+      },
+      "full_reflect_result": {
+        "status": "reflected",
+        "mode": "gemini",
+        "iteration": 1,
+        "ci_results": {
+          "checks": {
+            "Logical_1": {
+              "name": "Mọi ràng buộc và giả thiết của bài toán đều được thỏa mãn",
+              "passed": true,
+              "note": "Kết quả cuối cùng là 72, một số nguyên dương, phù hợp với số lượng kẹp tóc đã bán. Không có ràng buộc nào bị vi phạm."
+            },
+            "Logical_2": {
+              "name": "Các phép toán và suy luận logic đều hợp lệ",
+              "passed": true,
+              "note": "Thiết lập toán học tổng thể là chính xác. Bài toán được chia thành các bước rõ ràng: xác định số lượng kẹp bán trong tháng 4, tính số lượng bán trong tháng 5, và sau đó cộng tổng lại."
+            }
+          },
+          "all_passed": true,
+          "pass_rate": 1.0
+        },
+        "cj_results": {
+          "checks": {
+            "Step_1": {
+              "name": "Các bước tính toán trung gian và logic chính xác",
+              "passed": true,
+              "note": ""
+            },
+            "Step_2": {
+              "name": "Định lý, công thức hoặc nguyên lý đếm được áp dụng đúng",
+              "passed": true,
+              "note": ""
+            },
+            "Step_3": {
+              "name": "Không có mâu thuẫn với đề bài hoặc điều kiện ban đầu",
+              "passed": true,
+              "note": ""
+            },
+            "Step_4": {
+              "name": "Bước thử lại (verification) xác nhận kết quả cuối cùng là đúng",
+              "passed": true,
+              "note": ""
+            }
+          },
+          "all_passed": true,
+          "pass_rate": 1.0
+        },
+        "matrix_check": {
+          "all_valid": true,
+          "matrix_status": "Non-degenerate ✅",
+          "region_checks": {
+            "solution_region": {
+              "valid": true,
+              "description": "Giải pháp mạch lạc và tuân theo một trình tự logic rõ ràng từ việc xác định thông tin đã cho đến việc tính toán kết quả cuối cùng. Các bước được trình bày rõ ràng và dễ hiểu."
+            }
+          }
+        },
+        "lesson_data": {
+          "lessons_learned": [
+            {
+              "lesson": "Luôn đọc kỹ đề bài để xác định chính xác các thông tin đã cho và yêu cầu của bài toán."
+            },
+            {
+              "lesson": "Chia nhỏ bài toán thành các bước nhỏ hơn, dễ quản lý để giải quyết từng phần một cách có hệ thống."
+            }
+          ],
+          "extracted_rules": [
+            {
+              "rule_id": "R_arith_1",
+              "category": "arithmetic",
+              "rule": "Khi bài toán yêu cầu tính tổng của nhiều đại lượng, hãy đảm bảo rằng tất cả các đại lượng cần thiết đã được xác định hoặc tính toán chính xác trước khi thực hiện phép cộng.",
+              "priority": "high"
+            }
+          ],
+          "quality_score": 5.0,
+          "needs_revision": false,
+          "revision_reason": null,
+          "iteration": 1
+        },
+        "feedback_metadata": {
+          "iteration": 1,
+          "ci_pass_rate": "100%",
+          "cj_pass_rate": "100%",
+          "quality_score": 5.0,
+          "revision_needed": false,
+          "revision_reason": null,
+          "mode": "gemini"
+        },
+        "quality_score": 5.0,
+        "should_continue": false
+      },
+      "full_scoring": {
+        "final_score": 4.8,
+        "approved": true,
+        "grade": "A+ ⭐⭐⭐⭐⭐",
+        "key_insight": "",
+        "mode": "heuristic",
+        "breakdown": {
+          "s_accuracy": 5.0,
+          "s_optimality": 5.0,
+          "s_generality": 4.0,
+          "score": 4.8
+        }
+      }
+    },
+    {
+      "id": "PB_20260526_001911_0004",
+      "timestamp": "2026-05-26T00:19:11.763621",
+      "problem": "Betty is saving money for a new wallet which costs $100. Betty has only half of the money she needs. Her parents decided to give her $15 for that purpose, and her grandparents twice as much as her parents. How much more money does Betty need to buy the wallet?",
+      "problem_type": "arithmetic",
+      "dataset": "custom",
+      "difficulty": "unknown",
+      "solution_summary": "To determine how much more money Betty needs to buy the wallet, we will follow these steps:\n\n1. **Determine how much money Betty currently has:**\n   - The wallet costs $100.\n   - Betty has half of the money she needs.\n   \\[\n   \\text{Money Betty has} = \\frac{100}{2} = 50\n   \\]\n\n2. **Calculate the total amount of money Betty will receive from her parents and grandparents:**\n   - Her parents give her $15.\n   - Her grandparents give her twice as much as her parents.\n   \\[\n   \\text{Money from grandpa",
+      "final_answer": "",
+      "quality_score": 4.6,
+      "grade": "A+ ⭐⭐⭐⭐⭐",
+      "key_insight": "",
+      "approved": true,
+      "iterations_needed": 1,
+      "ci_pass_rate": 1.0,
+      "cj_pass_rate": 1.0,
+      "rules_extracted": [],
+      "scorer_mode": "heuristic",
+      "full_gen_result": {
+        "status": "success",
+        "mode": "qwen_kaggle_custom",
+        "iteration": 1,
+        "problem_type": "arithmetic",
+        "trajectory": {
+          "problem": "Betty is saving money for a new wallet which costs $100. Betty has only half of the money she needs. Her parents decided to give her $15 for that purpose, and her grandparents twice as much as her parents. How much more money does Betty need to buy the wallet?",
+          "deconstruction": {
+            "goal": "",
+            "givens": "",
+            "strategy": ""
+          },
+          "reasoning_steps": [],
+          "ground_truth": "5"
+        },
+        "solution": "To determine how much more money Betty needs to buy the wallet, we will follow these steps:\n\n1. **Determine how much money Betty currently has:**\n   - The wallet costs $100.\n   - Betty has half of the money she needs.\n   \\[\n   \\text{Money Betty has} = \\frac{100}{2} = 50\n   \\]\n\n2. **Calculate the total amount of money Betty will receive from her parents and grandparents:**\n   - Her parents give her $15.\n   - Her grandparents give her twice as much as her parents.\n   \\[\n   \\text{Money from grandparents} = 2 \\times 15 = 30\n   \\]\n   - Total money from parents and grandparents:\n   \\[\n   \\text{Total money from family} = 15 + 30 = 45\n   \\]\n\n3. **Determine the total amount of money Betty will have after receiving money from her family:**\n   - Money Betty currently has: $50\n   - Total money from family: $45\n   \\[\n   \\text{Total money Betty will have} = 50 + 45 = 95\n   \\]\n\n4. **Calculate how much more money Betty needs to buy the wallet:**\n   - Cost of the wallet: $100\n   - Total money Betty will have: $95\n   \\[\n   \\text{Money needed} = 100 - 95 = 5\n   \\]\n\nTherefore, Betty needs \\boxed{5} more dollars to buy the wallet.\n\n JSON output:\n\\[\n\\boxed{\\text{5}}\n\\]",
+        "final_answer": "",
+        "reasoning_chain": "To determine how much more money Betty needs to buy the wallet, we will follow these steps:\n\n1. **Determine how much money Betty currently has:**\n   - The wallet costs $100.\n   - Betty has half of the money she needs.\n   \\[\n   \\text{Money Betty has} = \\frac{100}{2} = 50\n   \\]\n\n2. **Calculate the total amount of money Betty will receive from her parents and grandparents:**\n   - Her parents give her $15.\n   - Her grandparents give her twice as much as her parents.\n   \\[\n   \\text{Money from grandparents} = 2 \\times 15 = 30\n   \\]\n   - Total money from parents and grandparents:\n   \\[\n   \\text{Total money from family} = 15 + 30 = 45\n   \\]\n\n3. **Determine the total amount of money Betty will have after receiving money from her family:**\n   - Money Betty currently has: $50\n   - Total money from family: $45\n   \\[\n   \\text{Total money Betty will have} = 50 + 45 = 95\n   \\]\n\n4. **Calculate how much more money Betty needs to buy the wallet:**\n   - Cost of the wallet: $100\n   - Total money Betty will have: $95\n   \\[\n   \\text{Money needed} = 100 - 95 = 5\n   \\]\n\nTherefore, Betty needs \\boxed{5} more dollars to buy the wallet.\n\n JSON output:\n\\[\n\\boxed{\\text{5}}\n\\]",
+        "used_rules": [
+          {
+            "rule_id": "R_arith_1",
+            "category": "arithmetic",
+            "rule": "Khi bài toán yêu cầu tính tổng của nhiều đại lượng, hãy đảm bảo rằng tất cả các đại lượng cần thiết đã được xác định hoặc tính toán chính xác trước khi thực hiện phép cộng.",
+            "priority": "high"
+          }
+        ]
+      },
+      "full_reflect_result": {
+        "status": "reflected",
+        "mode": "rule_based",
+        "iteration": 1,
+        "ci_results": {
+          "checks": {
+            "Logical_1": {
+              "name": "Mọi ràng buộc và giả thiết của bài toán đều được thỏa mãn",
+              "passed": true,
+              "note": "Hệ thống bỏ qua do lỗi kết nối AI đánh giá"
+            },
+            "Logical_2": {
+              "name": "Các phép toán và suy luận logic đều hợp lệ",
+              "passed": true,
+              "note": "Hệ thống bỏ qua do lỗi kết nối AI đánh giá"
+            }
+          },
+          "all_passed": true,
+          "pass_rate": 1.0
+        },
+        "cj_results": {
+          "checks": {
+            "Step_1": {
+              "name": "Các bước tính toán trung gian và logic chính xác",
+              "passed": true,
+              "note": "Hệ thống bỏ qua do lỗi kết nối AI đánh giá"
+            },
+            "Step_2": {
+              "name": "Định lý, công thức hoặc nguyên lý đếm được áp dụng đúng",
+              "passed": true,
+              "note": "Hệ thống bỏ qua do lỗi kết nối AI đánh giá"
+            },
+            "Step_3": {
+              "name": "Không có mâu thuẫn với đề bài hoặc điều kiện ban đầu",
+              "passed": true,
+              "note": "Hệ thống bỏ qua do lỗi kết nối AI đánh giá"
+            },
+            "Step_4": {
+              "name": "Bước thử lại (verification) xác nhận kết quả cuối cùng là đúng",
+              "passed": true,
+              "note": "✅ Khớp với đáp án (GT): 5"
+            }
+          },
+          "all_passed": true,
+          "pass_rate": 1.0
+        },
+        "matrix_check": {
+          "all_valid": true,
+          "matrix_status": "Non-degenerate ✅",
+          "region_checks": {
+            "solution_region": {
+              "valid": true,
+              "description": "Solution region is well-defined and consistent"
+            }
+          }
+        },
+        "lesson_data": {
+          "lessons_learned": [
+            {
+              "lesson": "Lời giải tuân thủ đúng phương pháp giải arithmetic với chuỗi suy luận logic và hợp lệ"
+            }
+          ],
+          "extracted_rules": [],
+          "quality_score": 5.0,
+          "needs_revision": false,
+          "revision_reason": "",
+          "iteration": 1
+        },
+        "feedback_metadata": {
+          "iteration": 1,
+          "ci_pass_rate": "100%",
+          "cj_pass_rate": "100%",
+          "quality_score": 5.0,
+          "revision_needed": false,
+          "revision_reason": "",
+          "mode": "rule_based"
+        },
+        "quality_score": 5.0,
+        "should_continue": false
+      },
+      "full_scoring": {
+        "final_score": 4.6,
+        "approved": true,
+        "grade": "A+ ⭐⭐⭐⭐⭐",
+        "key_insight": "",
+        "mode": "heuristic",
+        "breakdown": {
+          "s_accuracy": 5.0,
+          "s_optimality": 5.0,
+          "s_generality": 3.0,
+          "score": 4.6
+        }
+      }
+    },
+    {
+      "id": "PB_20260526_002501_0005",
+      "timestamp": "2026-05-26T00:25:01.372088",
+      "problem": "The areas of two similar regular hexagons are in the ratio $49:81$. What is the ratio of their perimeters? Express your answer in the form $a:b$.",
+      "problem_type": "geometry",
+      "dataset": "custom",
+      "difficulty": "unknown",
+      "solution_summary": "{\n\"problem_type\": \"arithmetic | algebra | geometry | number_theory | combinatorics | sequences | probability\",\n  \"deconstruction\": {\n    \"goal\": \"Find the ratio of the perimeters of two similar regular hexagons given the ratio of their areas\",\n    \"givens\": \"The areas of two similar regular hexagons are in the ratio 49:81\",\n    \"strategy\": \"Use the properties of similar polygons: the ratio of the areas of two similar polygons is the square of the ratio of their corresponding side lengths. Theref",
+      "final_answer": "",
+      "quality_score": 4.6,
+      "grade": "A+ ⭐⭐⭐⭐⭐",
+      "key_insight": "",
+      "approved": true,
+      "iterations_needed": 1,
+      "ci_pass_rate": 1.0,
+      "cj_pass_rate": 1.0,
+      "rules_extracted": [],
+      "scorer_mode": "heuristic",
+      "full_gen_result": {
+        "status": "success",
+        "mode": "qwen_kaggle_custom",
+        "iteration": 1,
+        "problem_type": "geometry",
+        "trajectory": {
+          "problem": "The areas of two similar regular hexagons are in the ratio $49:81$. What is the ratio of their perimeters? Express your answer in the form $a:b$.",
+          "deconstruction": {
+            "goal": "",
+            "givens": "",
+            "strategy": ""
+          },
+          "reasoning_steps": [],
+          "ground_truth": "7:9}$. The answer is 7:9."
+        },
+        "solution": "{\n\"problem_type\": \"arithmetic | algebra | geometry | number_theory | combinatorics | sequences | probability\",\n  \"deconstruction\": {\n    \"goal\": \"Find the ratio of the perimeters of two similar regular hexagons given the ratio of their areas\",\n    \"givens\": \"The areas of two similar regular hexagons are in the ratio 49:81\",\n    \"strategy\": \"Use the properties of similar polygons: the ratio of the areas of two similar polygons is the square of the ratio of their corresponding side lengths. Therefore, the ratio of the side lengths is the square root of the ratio of the areas. The ratio of the perimeters is the same as the ratio of the side lengths.\"\n  },\n  \"reasoning_steps\": [\n    {\n      \"step\": 1,\n      \"phase\": \"Determine the ratio of the side lengths of the hexagons. Since the areas are in the ratio 49:81, the ratio of the side lengths is the square root of 49:81, which is 7:9.\"\n      \"thought\": \"The ratio of the areas of two similar polygons is the square of the ratio of their corresponding side lengths. Therefore, the ratio of the side lengths is the square root of the ratio of the areas.\"\n      \"action\": \"Calculate the square root of 49:81, which is 7:9.\"\n      \"observation\": \"The ratio of the side lengths is 7:9, so the ratio of the perimeters is also 7:9.\"\n    }\n  ],\n  \"solution\": \"H� hexagons are similar, so the ratio of their perimeters is the same as the ratio of their side lengths. Since the ratio of their areas is 49:81, the ratio of their side lengths is the square root of 49:81, which is 7:9. Therefore, the ratio of their perimeters is 7:9.\"\n  \"final_answer\": \"7:9\"\n}\n```\nThe final answer is \\(\\boxed{7:9}\\).",
+        "final_answer": "",
+        "reasoning_chain": "{\n\"problem_type\": \"arithmetic | algebra | geometry | number_theory | combinatorics | sequences | probability\",\n  \"deconstruction\": {\n    \"goal\": \"Find the ratio of the perimeters of two similar regular hexagons given the ratio of their areas\",\n    \"givens\": \"The areas of two similar regular hexagons are in the ratio 49:81\",\n    \"strategy\": \"Use the properties of similar polygons: the ratio of the areas of two similar polygons is the square of the ratio of their corresponding side lengths. Therefore, the ratio of the side lengths is the square root of the ratio of the areas. The ratio of the perimeters is the same as the ratio of the side lengths.\"\n  },\n  \"reasoning_steps\": [\n    {\n      \"step\": 1,\n      \"phase\": \"Determine the ratio of the side lengths of the hexagons. Since the areas are in the ratio 49:81, the ratio of the side lengths is the square root of 49:81, which is 7:9.\"\n      \"thought\": \"The ratio of the areas of two similar polygons is the square of the ratio of their corresponding side lengths. Therefore, the ratio of the side lengths is the square root of the ratio of the areas.\"\n      \"action\": \"Calculate the square root of 49:81, which is 7:9.\"\n      \"observation\": \"The ratio of the side lengths is 7:9, so the ratio of the perimeters is also 7:9.\"\n    }\n  ],\n  \"solution\": \"H� hexagons are similar, so the ratio of their perimeters is the same as the ratio of their side lengths. Since the ratio of their areas is 49:81, the ratio of their side lengths is the square root of 49:81, which is 7:9. Therefore, the ratio of their perimeters is 7:9.\"\n  \"final_answer\": \"7:9\"\n}\n```\nThe final answer is \\(\\boxed{7:9}\\).",
+        "used_rules": []
+      },
+      "full_reflect_result": {
+        "status": "reflected",
+        "mode": "gemini",
+        "iteration": 1,
+        "ci_results": {
+          "checks": {
+            "Logical_1": {
+              "name": "Mọi ràng buộc và giả thiết của bài toán đều được thỏa mãn",
+              "passed": true,
+              "note": "Định dạng câu trả lời cuối cùng là a:b, phù hợp với yêu cầu của đề bài."
+            },
+            "Logical_2": {
+              "name": "Các phép toán và suy luận logic đều hợp lệ",
+              "passed": true,
+              "note": "Thiết lập toán học tổng thể là chính xác, sử dụng các tính chất của đa giác đồng dạng."
+            }
+          },
+          "all_passed": true,
+          "pass_rate": 1.0
+        },
+        "cj_results": {
+          "checks": {
+            "Step_1": {
+              "name": "Các bước tính toán trung gian và logic chính xác",
+              "passed": true,
+              "note": "Tính toán tỷ lệ độ dài cạnh từ tỷ lệ diện tích: căn bậc hai của 49:81 là 7:9, chính xác."
+            },
+            "Step_2": {
+              "name": "Định lý, công thức hoặc nguyên lý đếm được áp dụng đúng",
+              "passed": true,
+              "note": "Kết luận rằng tỷ lệ chu vi bằng tỷ lệ độ dài cạnh: đây là một tính chất đúng của các đa giác đồng dạng."
+            },
+            "Step_3": {
+              "name": "Không có mâu thuẫn với đề bài hoặc điều kiện ban đầu",
+              "passed": true,
+              "note": ""
+            },
+            "Step_4": {
+              "name": "Bước thử lại (verification) xác nhận kết quả cuối cùng là đúng",
+              "passed": true,
+              "note": ""
+            }
+          },
+          "all_passed": true,
+          "pass_rate": 1.0
+        },
+        "matrix_check": {
+          "all_valid": true,
+          "matrix_status": "Non-degenerate ✅",
+          "region_checks": {
+            "solution_region": {
+              "valid": true,
+              "description": "Giải pháp mạch lạc và chính xác. Nó áp dụng đúng các định lý về tỷ lệ diện tích và tỷ lệ chu vi của các đa giác đồng dạng."
+            }
+          }
+        },
+        "lesson_data": {
+          "lessons_learned": [],
+          "extracted_rules": [],
+          "quality_score": 5.0,
+          "needs_revision": false,
+          "revision_reason": "",
+          "iteration": 1
+        },
+        "feedback_metadata": {
+          "iteration": 1,
+          "ci_pass_rate": "100%",
+          "cj_pass_rate": "100%",
+          "quality_score": 5.0,
+          "revision_needed": false,
+          "revision_reason": "",
+          "mode": "gemini"
+        },
+        "quality_score": 5.0,
+        "should_continue": false
+      },
+      "full_scoring": {
+        "final_score": 4.6,
+        "approved": true,
+        "grade": "A+ ⭐⭐⭐⭐⭐",
+        "key_insight": "",
+        "mode": "heuristic",
+        "breakdown": {
+          "s_accuracy": 5.0,
+          "s_optimality": 5.0,
+          "s_generality": 3.0,
+          "score": 4.6
+        }
+      }
+    },
+    {
+      "id": "PB_20260526_004748_0006",
+      "timestamp": "2026-05-26T00:47:48.073648",
+      "problem": "Albert is wondering how much pizza he can eat in one day. He buys 2 large pizzas and 2 small pizzas. A large pizza has 16 slices and a small pizza has 8 slices. If he eats it all, how many pieces does he eat that day?",
+      "problem_type": "arithmetic",
+      "dataset": "custom",
+      "difficulty": "unknown",
+      "solution_summary": "{\n\"problem_type\": \"arithmetic\",\n  \"decomposition\": {\n    \"goal\": \"Tính total number of pizza slices Albert can eat in one day.\",\n    \"givens\": \" Albert buys 2 large pizzas and 2 small pizzas. Each large pizza has 16 slices and each small pizza has 8 slices. He eats it all. What is the total number of pizza slices he eats that day?\"\n  },\n  \"reasoning_steps\": [\n    {\n      \"step\": 1,\n      \"phase\": \" Setting up the calculation for the large pizzas\",\n      \"thought\": \" Albert has 2 large pizzas, an",
+      "final_answer": "",
+      "quality_score": 4.6,
+      "grade": "A+ ⭐⭐⭐⭐⭐",
+      "key_insight": "",
+      "approved": true,
+      "iterations_needed": 1,
+      "ci_pass_rate": 1.0,
+      "cj_pass_rate": 1.0,
+      "rules_extracted": [],
+      "scorer_mode": "heuristic",
+      "full_gen_result": {
+        "status": "success",
+        "mode": "qwen_kaggle_custom",
+        "iteration": 1,
+        "problem_type": "arithmetic",
+        "trajectory": {
+          "problem": "Albert is wondering how much pizza he can eat in one day. He buys 2 large pizzas and 2 small pizzas. A large pizza has 16 slices and a small pizza has 8 slices. If he eats it all, how many pieces does he eat that day?",
+          "deconstruction": {
+            "goal": "",
+            "givens": "",
+            "strategy": ""
+          },
+          "reasoning_steps": [],
+          "ground_truth": "48"
+        },
+        "solution": "{\n\"problem_type\": \"arithmetic\",\n  \"decomposition\": {\n    \"goal\": \"Tính total number of pizza slices Albert can eat in one day.\",\n    \"givens\": \" Albert buys 2 large pizzas and 2 small pizzas. Each large pizza has 16 slices and each small pizza has 8 slices. He eats it all. What is the total number of pizza slices he eats that day?\"\n  },\n  \"reasoning_steps\": [\n    {\n      \"step\": 1,\n      \"phase\": \" Setting up the calculation for the large pizzas\",\n      \"thought\": \" Albert has 2 large pizzas, and each large pizza has 16 slices. So, the total number of slices from the large pizzas is \\(2 \\times 16\\).\",\n      \"action\": \"Calculate \\(2 \\times 16\\): \\(2 \\times 16 = 32\\).\",\n      \"observation\": \" Albert eats 32 slices from the large pizzas.\"\n    },\n    {\n      \"step\": 2,\n      \"phase\": \"Setting up the calculation for the small pizzas\",\n      \"thought\": \" Albert has 2 small pizzas, and each small pizza has 8 slices. So, the total number of slices from the small pizzas is \\(2 \\times 8\\).\",\n      \"action\": \"Calculate \\(2 \\times 8\\): \\(2 \\times 8 = 16\\).\",\n      \"observation\": \" Albert eats 16 slices from the small pizzas.\"\n    },\n    {\n      \"step\": 3,\n      \"phase\": \"Adding the slices from the large and small pizzas\",\n      \"thought\": \" Albert eats 32 slices from the large pizzas and 16 slices from the small pizzas. So, the total number of slices he eats is \\(32 + 16\\).\",\n      \"action\": \"Calculate \\(32 + 16\\): \\(32 + 16 = 48\\).\",\n      \"observation\": \" Albert eats 48 slices in total.\"\n    }\n  ],\n  \"solution\": \" Albert eats 48 slices of pizza that day.\",\n  \"final_answer\": \"48\"\n}\n```\nThe final answer is \\(\\boxed{48}\\).",
+        "final_answer": "",
+        "reasoning_chain": "{\n\"problem_type\": \"arithmetic\",\n  \"decomposition\": {\n    \"goal\": \"Tính total number of pizza slices Albert can eat in one day.\",\n    \"givens\": \" Albert buys 2 large pizzas and 2 small pizzas. Each large pizza has 16 slices and each small pizza has 8 slices. He eats it all. What is the total number of pizza slices he eats that day?\"\n  },\n  \"reasoning_steps\": [\n    {\n      \"step\": 1,\n      \"phase\": \" Setting up the calculation for the large pizzas\",\n      \"thought\": \" Albert has 2 large pizzas, and each large pizza has 16 slices. So, the total number of slices from the large pizzas is \\(2 \\times 16\\).\",\n      \"action\": \"Calculate \\(2 \\times 16\\): \\(2 \\times 16 = 32\\).\",\n      \"observation\": \" Albert eats 32 slices from the large pizzas.\"\n    },\n    {\n      \"step\": 2,\n      \"phase\": \"Setting up the calculation for the small pizzas\",\n      \"thought\": \" Albert has 2 small pizzas, and each small pizza has 8 slices. So, the total number of slices from the small pizzas is \\(2 \\times 8\\).\",\n      \"action\": \"Calculate \\(2 \\times 8\\): \\(2 \\times 8 = 16\\).\",\n      \"observation\": \" Albert eats 16 slices from the small pizzas.\"\n    },\n    {\n      \"step\": 3,\n      \"phase\": \"Adding the slices from the large and small pizzas\",\n      \"thought\": \" Albert eats 32 slices from the large pizzas and 16 slices from the small pizzas. So, the total number of slices he eats is \\(32 + 16\\).\",\n      \"action\": \"Calculate \\(32 + 16\\): \\(32 + 16 = 48\\).\",\n      \"observation\": \" Albert eats 48 slices in total.\"\n    }\n  ],\n  \"solution\": \" Albert eats 48 slices of pizza that day.\",\n  \"final_answer\": \"48\"\n}\n```\nThe final answer is \\(\\boxed{48}\\).",
+        "used_rules": [
+          {
+            "rule_id": "R_arith_1",
+            "category": "arithmetic",
+            "rule": "Khi bài toán yêu cầu tính tổng của nhiều đại lượng, hãy đảm bảo rằng tất cả các đại lượng cần thiết đã được xác định hoặc tính toán chính xác trước khi thực hiện phép cộng.",
+            "priority": "high"
+          }
+        ]
+      },
+      "full_reflect_result": {
+        "status": "reflected",
+        "mode": "gemini",
+        "iteration": 1,
+        "ci_results": {
+          "checks": {
+            "Logical_1": {
+              "name": "Mọi ràng buộc và giả thiết của bài toán đều được thỏa mãn",
+              "passed": true,
+              "note": "Kết quả cuối cùng là một số nguyên dương, phù hợp với yêu cầu tính tổng số lát bánh pizza."
+            },
+            "Logical_2": {
+              "name": "Các phép toán và suy luận logic đều hợp lệ",
+              "passed": true,
+              "note": "Phương pháp toán học được sử dụng (nhân để tính số lát cho từng loại pizza, sau đó cộng lại để có tổng số lát) là hoàn toàn phù hợp và chính xác cho bài toán này."
+            }
+          },
+          "all_passed": true,
+          "pass_rate": 1.0
+        },
+        "cj_results": {
+          "checks": {
+            "Step_1": {
+              "name": "Các bước tính toán trung gian và logic chính xác",
+              "passed": true,
+              "note": "Phép tính số lát từ bánh pizza cỡ lớn (2 * 16 = 32) được thực hiện chính xác."
+            },
+            "Step_2": {
+              "name": "Định lý, công thức hoặc nguyên lý đếm được áp dụng đúng",
+              "passed": true,
+              "note": "Phép tính số lát từ bánh pizza cỡ nhỏ (2 * 8 = 16) được thực hiện chính xác."
+            },
+            "Step_3": {
+              "name": "Không có mâu thuẫn với đề bài hoặc điều kiện ban đầu",
+              "passed": true,
+              "note": "Phép cộng tổng số lát từ cả hai loại pizza (32 + 16 = 48) được thực hiện chính xác."
+            },
+            "Step_4": {
+              "name": "Bước thử lại (verification) xác nhận kết quả cuối cùng là đúng",
+              "passed": true,
+              "note": ""
+            }
+          },
+          "all_passed": true,
+          "pass_rate": 1.0
+        },
+        "matrix_check": {
+          "all_valid": true,
+          "matrix_status": "Non-degenerate ✅",
+          "region_checks": {
+            "solution_region": {
+              "valid": true,
+              "description": "Giải pháp mạch lạc, logic và từng bước giải quyết vấn đề một cách rõ ràng. Các bước tính toán đều chính xác và dẫn đến kết quả đúng."
+            }
+          }
+        },
+        "lesson_data": {
+          "lessons_learned": [],
+          "extracted_rules": [],
+          "quality_score": 5.0,
+          "needs_revision": false,
+          "revision_reason": "",
+          "iteration": 1
+        },
+        "feedback_metadata": {
+          "iteration": 1,
+          "ci_pass_rate": "100%",
+          "cj_pass_rate": "100%",
+          "quality_score": 5.0,
+          "revision_needed": false,
+          "revision_reason": "",
+          "mode": "gemini"
+        },
+        "quality_score": 5.0,
+        "should_continue": false
+      },
+      "full_scoring": {
+        "final_score": 4.6,
+        "approved": true,
+        "grade": "A+ ⭐⭐⭐⭐⭐",
+        "key_insight": "",
+        "mode": "heuristic",
+        "breakdown": {
+          "s_accuracy": 5.0,
+          "s_optimality": 5.0,
+          "s_generality": 3.0,
+          "score": 4.6
+        }
+      }
+    },
+    {
+      "id": "PB_20260526_110835_0007",
+      "timestamp": "2026-05-26T11:08:35.797774",
+      "problem": "i have fifty apples, i gave to my brother a half of my apples. How many apples do i remain?",
+      "problem_type": "arithmetic",
+      "dataset": "custom",
+      "difficulty": "unknown",
+      "solution_summary": "{\n\"problem_type\": \"arithmetic\",\n  \"deconstruction\": {\n    \"goal\": \"Củng依法追究 number of apples I remain after giving half to my brother.\",\n    \"givens\": \"I start with 50 apples and give half to my brother.\",\n    \"strategy\": \"Divide the total number of apples by 2 to find out how many I give to my brother, then subtract that from the total to find out how many I remain.\"\n  },\n  \"reasoning_steps\": [\n    {\n      \"step\": 1,\n      \"phase\": \"Divide the total number of apples by 2 to find out how many I ",
+      "final_answer": "",
+      "quality_score": 4.6,
+      "grade": "A+ ⭐⭐⭐⭐⭐",
+      "key_insight": "",
+      "approved": true,
+      "iterations_needed": 1,
+      "ci_pass_rate": 1.0,
+      "cj_pass_rate": 1.0,
+      "rules_extracted": [],
+      "scorer_mode": "heuristic",
+      "full_gen_result": {
+        "status": "success",
+        "mode": "qwen_kaggle_custom",
+        "iteration": 1,
+        "problem_type": "arithmetic",
+        "trajectory": {
+          "problem": "i have fifty apples, i gave to my brother a half of my apples. How many apples do i remain?",
+          "deconstruction": {
+            "goal": "",
+            "givens": "",
+            "strategy": ""
+          },
+          "reasoning_steps": [],
+          "ground_truth": null
+        },
+        "solution": "{\n\"problem_type\": \"arithmetic\",\n  \"deconstruction\": {\n    \"goal\": \"Củng依法追究 number of apples I remain after giving half to my brother.\",\n    \"givens\": \"I start with 50 apples and give half to my brother.\",\n    \"strategy\": \"Divide the total number of apples by 2 to find out how many I give to my brother, then subtract that from the total to find out how many I remain.\"\n  },\n  \"reasoning_steps\": [\n    {\n      \"step\": 1,\n      \"phase\": \"Divide the total number of apples by 2 to find out how many I give to my brother.\",\n      \"thought\": \"I have 50 apples, and I need to give half of them to my brother. So, I will divide 50 by 2.\"\n      \"action\": \"Calculate 50 / 2 = 25. So, I give 25 apples to my brother.\"\n      \"observation\": \"I have given 25 apples to my brother.\"\n    },\n    {\n      \"step\": 2,\n      \"phase\": \"Subtract the number of apples given to my brother from the total number of apples to find out how many I remain.\"\n      \"thought\": \"I started with 50 apples and gave away 25. So, I will subtract 25 from 50.\"\n      \"action\": \"Calculate 50 - 25 = 25. So, I remain with 25 apples.\"\n      \"observation\": \"I remain with 25 apples.\"\n    }\n  ],\n  \"solution\": \"H� insure that I have clearly explained each step and verified the final answer by substituting back the values.\"\n  \"final_answer\": \"25\"\n}\n```\n```",
+        "final_answer": "",
+        "reasoning_chain": "{\n\"problem_type\": \"arithmetic\",\n  \"deconstruction\": {\n    \"goal\": \"Củng依法追究 number of apples I remain after giving half to my brother.\",\n    \"givens\": \"I start with 50 apples and give half to my brother.\",\n    \"strategy\": \"Divide the total number of apples by 2 to find out how many I give to my brother, then subtract that from the total to find out how many I remain.\"\n  },\n  \"reasoning_steps\": [\n    {\n      \"step\": 1,\n      \"phase\": \"Divide the total number of apples by 2 to find out how many I give to my brother.\",\n      \"thought\": \"I have 50 apples, and I need to give half of them to my brother. So, I will divide 50 by 2.\"\n      \"action\": \"Calculate 50 / 2 = 25. So, I give 25 apples to my brother.\"\n      \"observation\": \"I have given 25 apples to my brother.\"\n    },\n    {\n      \"step\": 2,\n      \"phase\": \"Subtract the number of apples given to my brother from the total number of apples to find out how many I remain.\"\n      \"thought\": \"I started with 50 apples and gave away 25. So, I will subtract 25 from 50.\"\n      \"action\": \"Calculate 50 - 25 = 25. So, I remain with 25 apples.\"\n      \"observation\": \"I remain with 25 apples.\"\n    }\n  ],\n  \"solution\": \"H� insure that I have clearly explained each step and verified the final answer by substituting back the values.\"\n  \"final_answer\": \"25\"\n}\n```\n```",
+        "used_rules": [
+          {
+            "rule_id": "R_arith_1",
+            "category": "arithmetic",
+            "rule": "Khi bài toán yêu cầu tính tổng của nhiều đại lượng, hãy đảm bảo rằng tất cả các đại lượng cần thiết đã được xác định hoặc tính toán chính xác trước khi thực hiện phép cộng.",
+            "priority": "high"
+          }
+        ]
+      },
+      "full_reflect_result": {
+        "status": "reflected",
+        "mode": "rule_based",
+        "iteration": 1,
+        "ci_results": {
+          "checks": {
+            "Logical_1": {
+              "name": "Mọi ràng buộc và giả thiết của bài toán đều được thỏa mãn",
+              "passed": true,
+              "note": "Hệ thống bỏ qua do lỗi kết nối AI đánh giá"
+            },
+            "Logical_2": {
+              "name": "Các phép toán và suy luận logic đều hợp lệ",
+              "passed": true,
+              "note": "Hệ thống bỏ qua do lỗi kết nối AI đánh giá"
+            }
+          },
+          "all_passed": true,
+          "pass_rate": 1.0
+        },
+        "cj_results": {
+          "checks": {
+            "Step_1": {
+              "name": "Các bước tính toán trung gian và logic chính xác",
+              "passed": true,
+              "note": "Hệ thống bỏ qua do lỗi kết nối AI đánh giá"
+            },
+            "Step_2": {
+              "name": "Định lý, công thức hoặc nguyên lý đếm được áp dụng đúng",
+              "passed": true,
+              "note": "Hệ thống bỏ qua do lỗi kết nối AI đánh giá"
+            },
+            "Step_3": {
+              "name": "Không có mâu thuẫn với đề bài hoặc điều kiện ban đầu",
+              "passed": true,
+              "note": "Hệ thống bỏ qua do lỗi kết nối AI đánh giá"
+            },
+            "Step_4": {
+              "name": "Bước thử lại (verification) xác nhận kết quả cuối cùng là đúng",
+              "passed": true,
+              "note": "✅ Khớp với đáp án (GT): None"
+            }
+          },
+          "all_passed": true,
+          "pass_rate": 1.0
+        },
+        "matrix_check": {
+          "all_valid": true,
+          "matrix_status": "Non-degenerate ✅",
+          "region_checks": {
+            "solution_region": {
+              "valid": true,
+              "description": "Solution region is well-defined and consistent"
+            }
+          }
+        },
+        "lesson_data": {
+          "lessons_learned": [
+            {
+              "lesson": "Lời giải tuân thủ đúng phương pháp giải arithmetic với chuỗi suy luận logic và hợp lệ"
+            }
+          ],
+          "extracted_rules": [],
+          "quality_score": 5.0,
+          "needs_revision": false,
+          "revision_reason": "",
+          "iteration": 1
+        },
+        "feedback_metadata": {
+          "iteration": 1,
+          "ci_pass_rate": "100%",
+          "cj_pass_rate": "100%",
+          "quality_score": 5.0,
+          "revision_needed": false,
+          "revision_reason": "",
+          "mode": "rule_based"
+        },
+        "quality_score": 5.0,
+        "should_continue": false
+      },
+      "full_scoring": {
+        "final_score": 4.6,
+        "approved": true,
+        "grade": "A+ ⭐⭐⭐⭐⭐",
+        "key_insight": "",
+        "mode": "heuristic",
+        "breakdown": {
+          "s_accuracy": 5.0,
+          "s_optimality": 5.0,
+          "s_generality": 3.0,
+          "score": 4.6
+        }
+      }
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "R_unit_consistency_1",
+      "category": "unit_conversion",
+      "rule": "Khi tính toán các đại lượng liên quan đến tỷ lệ (ví dụ: tiền/giờ), cần đảm bảo tất cả các đơn vị thời gian được chuyển đổi về cùng một đơn vị trước khi thực hiện phép tính.",
+      "priority": "high"
+    },
+    {
+      "rule_id": "R_arith_1",
+      "category": "arithmetic",
+      "rule": "Khi bài toán yêu cầu tính tổng của nhiều đại lượng, hãy đảm bảo rằng tất cả các đại lượng cần thiết đã được xác định hoặc tính toán chính xác trước khi thực hiện phép cộng.",
+      "priority": "high"
+    }
+  ],
+  "stats": {
+    "total_problems": 9,
+    "total_approved": 7,
+    "by_category": {
+      "arithmetic": 8,
+      "geometry": 1
+    },
+    "by_dataset": {}
+  },
+  "last_updated": "2026-05-26T11:08:35.797774"
+}
